@@ -9,5 +9,5 @@ const headline = {
 };
 
 const overview = {
-  "summary": "We synthesize low-dimensional nanomaterials and use atomic-resolution electron microscopy to study how their structures shape their physical properties."
+  "summary": "We synthesize low-dimensional nanomaterials and explore the relationship between their atomic structures and physical properties."
 };
