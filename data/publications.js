@@ -4,13 +4,13 @@
 const PUBLICATIONS = [
   {
     "id": 64,
-    "citation": "Wonki Lee, Jong-Hee Kim, Hu-Jun Lee, Yangjin Lee, Young Chul Choi, Kay-Hyeok An, Haeseong Lee, and Jun Yeon Hwang, Mapping the π*/σ* peak amplitude ratio in graphene under magic-angle STEM-EELS conditions, Micron 210, 104156 (2027).",
+    "citation": "Wonki Lee, Jong-Hee Kim, Hu-Jun Lee, Yangjin Lee, Young Chul Choi, Kay-Hyeok An, Haeseong Lee, and Jun Yeon Hwang, Mapping the π*/σ* peak amplitude ratio in graphene under magic-angle STEM-EELS conditions, Micron, 210, 104156 (2027).",
     "year": 2027,
     "link": "https://sciencedirect.com/science/article/pii/S0968432826001708?dgcid=coauthor"
   },
   {
     "id": 63,
-    "citation": "Myeongjin Jang, Doyeop Kim, Kihyun Lee, Jun Woo Choi, Yangjin Lee*, and Kwanpyo Kim*, Moiré-mediated spatial mapping of structural disorder in α-Bi(110)/black phosphorus heterostructures, Appl. Microsc. 56, 32 (2026). (*Corresponding Author)",
+    "citation": "Myeongjin Jang, Doyeop Kim, Kihyun Lee, Jun Woo Choi, Yangjin Lee*, and Kwanpyo Kim*, Moiré-mediated spatial mapping of structural disorder in α-Bi(110)/black phosphorus heterostructures, Appl. Microsc., 56, 32 (2026). (*Corresponding Author)",
     "year": 2026,
     "link": "https://doi.org/10.1186/s42649-026-00154-6"
   },
@@ -18,13 +18,13 @@ const PUBLICATIONS = [
     "id": 62,
     "title": "Intermixing–Driven Growth of Highly Oriented Indium Phosphide on Black Phosphorus",
     "journal": "Adv. Funct. Mater.",
-    "citation": "Tae Keun Yun, Min Gyeong Shin, Uje Choi, Jieun Yeon, Jae Joon Kim, Yangjin Lee*, and Kwanpyo Kim*, Intermixing–Driven Growth of Highly Oriented Indium Phosphide on Black Phosphorus, Adv. Funct. Mater. e21722 (2026). (*Corresponding Author)",
+    "citation": "Tae Keun Yun, Min Gyeong Shin, Uje Choi, Jieun Yeon, Jae Joon Kim, Yangjin Lee*, and Kwanpyo Kim*, Intermixing–Driven Growth of Highly Oriented Indium Phosphide on Black Phosphorus, Adv. Funct. Mater., e21722 (2026). (*Corresponding Author)",
     "year": 2026,
     "link": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.202521722"
   },
   {
     "id": 61,
-    "citation": "Do Hyoung Koo, Jung Hoon Kang, Jin Seok Kim, Jihoon Chang, Ki Jae Jang, Sol Lee, Yangjin Lee, Kwanpyo Kim, Gunuk Wang, Yong-Sung Kim, Donghun Lee, and Chul-Ho Lee, Wafer-Scale Homogenous Growth of Tungsten Disulfide via Promoter-Assisted Metal-Organic Chemical Vapor Deposition, ACS Mater. Lett. 7, 3573-3580 (2025).",
+    "citation": "Do Hyoung Koo, Jung Hoon Kang, Jin Seok Kim, Jihoon Chang, Ki Jae Jang, Sol Lee, Yangjin Lee, Kwanpyo Kim, Gunuk Wang, Yong-Sung Kim, Donghun Lee, and Chul-Ho Lee, Wafer-Scale Homogenous Growth of Tungsten Disulfide via Promoter-Assisted Metal-Organic Chemical Vapor Deposition, ACS Mater. Lett., 7, 3573-3580 (2025).",
     "year": 2025,
     "link": "https://pubs.acs.org/doi/10.1021/acsmaterialslett.5c00993"
   },
@@ -32,13 +32,13 @@ const PUBLICATIONS = [
     "id": 60,
     "title": "Robust High-Spin State in One-Dimensional CrX2 (X = Cl, Br, I) at the Single-Chain Limit",
     "journal": "J. Am. Chem. Soc.",
-    "citation": "Yangjin Lee†*, Linxuan Li†, Weihan Zhang†, Uje Choi, Kihyun Lee, Young-Min Kim, Wei Ji*, Wu Zhou*, Kwanpyo Kim*, and Alex Zettl*, Robust High-Spin State in One-Dimensional CrX2 (X = Cl, Br, I) at the Single-Chain Limit, J. Am. Chem. Soc. 147, 26776–26785 (2025). (†Equal contribution, *Corresponding Author)",
+    "citation": "Yangjin Lee†*, Linxuan Li†, Weihan Zhang†, Uje Choi, Kihyun Lee, Young-Min Kim, Wei Ji*, Wu Zhou*, Kwanpyo Kim*, and Alex Zettl*, Robust High-Spin State in One-Dimensional CrX2 (X = Cl, Br, I) at the Single-Chain Limit, J. Am. Chem. Soc., 147, 26776–26785 (2025). (†Equal contribution, *Corresponding Author)",
     "year": 2025,
     "link": "https://pubs.acs.org/doi/10.1021/jacs.5c07656"
   },
   {
     "id": 59,
-    "citation": "Young Woo Choi†, Yangjin Lee†, Kwanpyo Kim, Alex Zettl, and Marvin L. Cohen, Atomic and Electronic Structure of 1D Phosphorus Nanoring and Nanohelix, ACS Nano 19, 12155-12160 (2025). (†Equal contribution)",
+    "citation": "Young Woo Choi†, Yangjin Lee†, Kwanpyo Kim, Alex Zettl, and Marvin L. Cohen, Atomic and Electronic Structure of 1D Phosphorus Nanoring and Nanohelix, ACS Nano, 19, 12155-12160 (2025). (†Equal contribution)",
     "year": 2025,
     "link": "https://pubs.acs.org/doi/full/10.1021/acsnano.5c00034"
   },
@@ -46,13 +46,13 @@ const PUBLICATIONS = [
     "id": 58,
     "title": "Deep Learning Analysis of Localized Interlayer Stacking Displacement and Dynamics in Bilayer Phosphorene",
     "journal": "Adv. Mater.",
-    "citation": "Kihyun Lee, Sol Lee, Yangjin Lee*, and Kwanpyo Kim*, Deep Learning Analysis of Localized Interlayer Stacking Displacement and Dynamics in Bilayer Phosphorene, Adv. Mater. 2416480 (2025). (*Corresponding Author)",
+    "citation": "Kihyun Lee, Sol Lee, Yangjin Lee*, and Kwanpyo Kim*, Deep Learning Analysis of Localized Interlayer Stacking Displacement and Dynamics in Bilayer Phosphorene, Adv. Mater., 2416480 (2025). (*Corresponding Author)",
     "year": 2025,
     "link": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202416480"
   },
   {
     "id": 57,
-    "citation": "Yangjin Lee, Uje Choi, Kwanpyo Kim, and Alex Zettl, Recent progress in realizing novel one-dimensional polymorphs via nanotube encapsulation, Nano Convergence 11, 52 (2024).",
+    "citation": "Yangjin Lee, Uje Choi, Kwanpyo Kim, and Alex Zettl, Recent progress in realizing novel one-dimensional polymorphs via nanotube encapsulation, Nano Convergence, 11, 52 (2024).",
     "year": 2024,
     "link": "https://link.springer.com/article/10.1186/s40580-024-00460-3"
   },
@@ -66,7 +66,7 @@ const PUBLICATIONS = [
   },
   {
     "id": 55,
-    "citation": "Myeongjin Jang, Minseol Kim, Sol Lee, Minseok Kwon, Hani Kang, Kihyun Lee, Jinsub Park, Anh Tuan Hoang, Jong-Hyun Ahn, Yangjin Lee, and Kwanpyo Kim, Controlled epitaxy and patterned growth of one-dimensional crystals via surface treatment of two-dimensional templates, npj 2D Mater. Appl. 8, 36 (2024).",
+    "citation": "Myeongjin Jang, Minseol Kim, Sol Lee, Minseok Kwon, Hani Kang, Kihyun Lee, Jinsub Park, Anh Tuan Hoang, Jong-Hyun Ahn, Yangjin Lee, and Kwanpyo Kim, Controlled epitaxy and patterned growth of one-dimensional crystals via surface treatment of two-dimensional templates, npj 2D Mater. Appl., 8, 36 (2024).",
     "year": 2024,
     "link": "https://nature.com/articles/s41699-024-00473-w"
   },
@@ -78,7 +78,7 @@ const PUBLICATIONS = [
   },
   {
     "id": 53,
-    "citation": "Weifeng Zhang, Mengwei Wu, Yan Zhang, Hongyi Yan, Yangjin Lee, Zihan Zhao, He Hao, Xiaohu Shi, Zhaoxian Zhang, Kwanpyo Kim, Nan Liu, Paraffin-Enabled Superlattice Customization for a Photostimulated Gradient-Responsive Artificial Reflex Arc, Adv. Mater. 2313267 (2024).",
+    "citation": "Weifeng Zhang, Mengwei Wu, Yan Zhang, Hongyi Yan, Yangjin Lee, Zihan Zhao, He Hao, Xiaohu Shi, Zhaoxian Zhang, Kwanpyo Kim, Nan Liu, Paraffin-Enabled Superlattice Customization for a Photostimulated Gradient-Responsive Artificial Reflex Arc, Adv. Mater., 2313267 (2024).",
     "year": 2024,
     "link": "https://onlinelibrary.wiley.com/doi/10.1002/adma.202313267"
   },

@@ -66,7 +66,21 @@ function formulaText(text){
 function searchKey(text){
  return text.normalize('NFKC').toLowerCase().replace(/[−–]/g,'-').replace(/([a-z])\s+(?=\d)/g,'$1').replace(/\s*=\s*/g,'=');
 }
-function bib(c){let v=formulaText(E(c)).replace(/\bYang\s?jin Lee\s?[†*]*/gi,m=>'<strong>'+m.trim()+'</strong>');let at=-1,j='';for(const n of journals){let i=v.lastIndexOf(n);if(i>at && i>v.lastIndexOf(' and ')){at=i;j=n;}}if(at>=0)v=v.slice(0,at)+'<strong><em>'+j+'</em></strong>'+v.slice(at+j.length);return v.replace(/\([^()]*(?:Equal contribution|Corresponding Author)[^()]*\)/gi,m=>'<strong class="author-note">'+m+'</strong>')}
+function bib(c){let v=formulaText(E(c)).replace(/\bYang\s?jin Lee\s?[†*]*/gi,m=>'<strong>'+m.trim()+'</strong>'); 
+ // Match a complete journal after the title, including prefixes such as ACS.
+ let at = -1, journal = '';
+ for (const name of journals) {
+   const start = v.lastIndexOf(', ' + name) + 2;
+   if (start < 2 || start < at || (start === at && name.length <= journal.length)) continue;
+   if (!/^,?\s+(?:\d|e[a-z]*\d|in press)/i.test(v.slice(start + name.length))) continue;
+   at = start;
+   journal = name;
+ }
+ if (at >= 0) {
+   const details = v.slice(at + journal.length).replace(/^,?\s+/, '');
+   v = v.slice(0, at) + '<strong><em>' + journal + '</em></strong>, ' + details;
+ }
+ return v.replace(/\([^()]*(?:Equal contribution|Corresponding Author)[^()]*\)/gi,m=>'<strong class="author-note">'+m+'</strong>')}
 function isLeadAuthor(citation){
  const author=/(^|,)\s*(?:and\s+)?Yang[\s-]*jin\s+Lee\b((?:\s*[†*])*)/i.exec(citation);
  if(!author) return false;
