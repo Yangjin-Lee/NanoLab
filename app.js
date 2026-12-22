@@ -1,4 +1,4 @@
-const pages=['home','research','pi','members','publications','news','facilities','contact'];
+const pages=['home','research','pi','members','publications','news',/* 'facilities', */'contact'];
 const labels = {
   "home": "Home",
   "research": "Research",
