@@ -1,3 +1,6 @@
+// 최신 논문을 맨 위에 추가하고 기존 id는 유지하세요. 새 id는 기존 최댓값 + 1입니다.
+// citation은 저자·제목·저널·연도를 포함한 인용문, year는 숫자, link는 원문 주소입니다.
+// 제1·교신저자 필터를 위해 †, * 및 equal contribution 표기를 원문에 맞춰 유지하세요.
 const PUBLICATIONS = [
   {
     "id": 64,
