@@ -34,11 +34,11 @@ function research(){
      <div class="topic-body">
        <div class="focus-line">${topic.focus}</div>
        <p>${topic.intro}</p><p>${topic.example}</p>
-     </div>
-     ${topic.figure ? `<figure class="topic-visual"><a href="${E(topic.figure.src)}" target="_blank" rel="noopener" aria-label="Open full-size research illustration"><img loading="lazy" decoding="async" src="${E(topic.figure.src)}" alt="${E(topic.figure.alt)}"></a><figcaption>Conceptual illustration · View full size</figcaption></figure>` : ''}
-     <div class="selected">
-       <h3>Selected publications</h3>
-       <ul>${topic.papers.map(selectedPaper).join('')}</ul>
+       ${topic.figure ? `<figure class="topic-visual"><img loading="lazy" decoding="async" src="${E(topic.figure.src)}" alt="${E(topic.figure.alt)}"></figure>` : ''}
+       <div class="selected">
+         <h3>Selected publications</h3>
+         <ul>${topic.papers.map(selectedPaper).join('')}</ul>
+       </div>
      </div>
    </section>`).join('');
  return pageHead('research',researchIntro)+
