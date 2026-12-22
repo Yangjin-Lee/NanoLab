@@ -119,7 +119,7 @@ function showPubs(){let q=searchKey($('#q').value.trim()),k=$('#kind').value;let
    out+='<div class="pubrow"><div class="pubnum">['+p.id+']</div><p>'+bib(p.citation)+'</p>'+(p.link?'<a target="_blank" rel="noopener" href="'+E(p.link)+'">'+'Link'+'</a>':'<span class="flag">In press</span>')+'</div>'}$('#publist').innerHTML=out||'<p class="empty">'+'No matching publications.'+'</p>'}
 function newsPage(){
   return pageHead('news','Updates from our laboratory: papers, conference presentations and people.')+
-    '<section class="wrap">'+newsRows(news.length)+'<div class="callout"><a href="#recent-activities">Recent Activities →</a></div></section>';
+    '<section class="wrap">'+newsRows(news.length)+'</section>';
 }
 function activityPage(){
   let year = '';
