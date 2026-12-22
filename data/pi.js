@@ -1,7 +1,8 @@
 // 이력은 [기간, 내용, 지도교수(선택)] 순서입니다. 기간 끝에 – 를 쓰면 present가 붙습니다.
 const profile = {
   "name": "Yangjin Lee, Ph.D.",
-  "position": "Senior Researcher · Institute of Advanced Composite Materials, KIST"
+  "position": "Senior Researcher",
+  "affiliation": "Institute of Advanced Composite Materials, KIST"
 };
 
 const cv = [

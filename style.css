@@ -70,3 +70,10 @@
   .navwrap { padding:10px 16px; gap:4px }
   #nav { column-gap:14px }
 }
+
+.profile .pi-role span {
+  display: block;
+  font-size: 0.9375rem;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}

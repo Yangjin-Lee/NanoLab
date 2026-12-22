@@ -49,7 +49,7 @@ function pi(){
  const sections=cv.map(([section,rows])=>'<h2>'+section+'</h2><div class="timeline">'+rows.map(([date,title,advisor])=>
   '<div><span class="period">'+date+(date.endsWith('–')?'present':'')+'</span><h3>'+title+'</h3>'+
   (advisor?'<p>'+'Advisor'+' · '+E(advisor)+'</p>':'')+'</div>').join('')+'</div>').join('');
- return pageHead('pi','Principal Investigator')+'<section class="wrap profile"><div><div class="avatar">YL</div><p class="eyebrow">Principal Investigator</p><h2>'+profile.name+'</h2><p>'+profile.position+'</p><p><a href="mailto:'+E(labContact.email)+'">'+E(labContact.email)+'</a></p><p><a href="tel:'+labContact.phone.replace(/[^+0-9]/g,"")+'">'+E(labContact.phone)+'</a></p></div><div>'+sections+'</div></section>'
+ return pageHead('pi','Principal Investigator')+'<section class="wrap profile"><div><div class="avatar">YL</div><p class="eyebrow">Principal Investigator</p><h2>'+profile.name+'</h2><p class="pi-role">'+E(profile.position)+'<span>'+E(profile.affiliation)+'</span></p><p><a href="mailto:'+E(labContact.email)+'">'+E(labContact.email)+'</a></p><p><a href="tel:'+labContact.phone.replace(/[^+0-9]/g,"")+'">'+E(labContact.phone)+'</a></p></div><div>'+sections+'</div></section>'
 }
 function members(){return pageHead('members','Our team at the Nanomaterials Research Lab.')+'<section class="white"><div class="wrap"><div class="section-title"><h2>'+'Current members'+'</h2></div><div class="grid">'+currentMembers.map(person =>
     `<article class="card card-body"><div class="avatar">${E(person.initials)}</div><h3>${E(person.name)}</h3><p>${E(person.role)}</p><p>${E(person.period)}</p></article>`
