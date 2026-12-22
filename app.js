@@ -105,7 +105,41 @@ function showPubs(){let q=searchKey($('#q').value.trim()),k=$('#kind').value;let
 function newsPage(){return pageHead('news','Updates from our laboratory: papers, conference presentations and people.')+'<section class="wrap">'+newsRows(news.length)+'<div class="callout"><h2>'+'Activities & gallery'+'</h2><p>'+'View previous conference and lab activities on the original site.'+'</p><a href="https://www.yangjinlee.com/recent-activities" target="_blank" rel="noopener">'+'Original activities archive'+'</a></div></section>'}
 function facilities(){return pageHead('facilities','Materials synthesis and atomic-scale analysis infrastructure.')+'<section class="wrap"><div class="grid">'+groups.map(g=>'<article class="card card-body"><h3>'+g[0]+'</h3>'+g[1].map(v=>'<p class="list">'+v+'</p>').join('')+'</article>').join('')+'</div><p class="draft">'+'Shared facilities are operated at KIST Jeonbuk. Equipment photos will be migrated separately.'+'</p></section>'}
 function contact(){return pageHead('contact','Explore opportunities to work with us.')+'<section class="wrap"><div class="profile"><div><h2>'+'Join Nano Lab'+'</h2><p>'+labContact.invitation+'</p><a class="btn" href="mailto:'+E(labContact.email)+'">'+'Email Yangjin Lee'+'</a></div><div><h2>'+'Contact'+'</h2><p>'+labContact.institution+'</p><p>'+E(labContact.address)+'</p><p>'+E(labContact.phone.replaceAll(" ","-"))+'<br>'+E(labContact.email)+'</p></div></div></section>'}
-function render(){cancelAnimationFrame(anim);current=location.hash.slice(1)||'home';if(current==='people')current='members';if(!pages.includes(current))current='home';$('#nav').innerHTML=pages.map(p=>'<a href="#'+p+'" class="'+(current===p?'active':'')+'">'+labels[p]+'</a>').join('');$('#foot').textContent='Korea Institute of Science and Technology · Jeonbuk';$('#main').innerHTML=({home,research,pi,members,publications,news:newsPage,facilities,contact}[current])();if(current==='publications'){for(const k of ['#q','#kind'])$(k).addEventListener(k==='#q'?'input':'change',showPubs);showPubs()}document.title=labels[current]+' | Nano Lab @ KIST'}
+function renderNav() {
+  const link = p => `<a href="#${p}" class="${current===p || (p==='home' && current==='news') ? 'active' : ''}"${current===p ? ' aria-current="page"' : ''}>${labels[p]}</a>`;
+  $('#nav').innerHTML = pages.filter(p => p !== 'news').map(p => p !== 'home' ? link(p) :
+    `<div id="home-menu">
+      ${link('home')}
+      <button type="button" id="news-toggle" aria-label="News submenu" aria-expanded="false" aria-controls="news-panel"></button>
+      <div id="news-panel" hidden>${link('news')}</div>
+    </div>`
+  ).join('');
+  const group = $('#home-menu'), button = $('#news-toggle'), panel = $('#news-panel');
+  function show(open) {
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  }
+  group.onpointerenter = e => { if (e.pointerType === 'mouse') show(true); };
+  group.onpointerleave = e => {
+    if (e.pointerType === 'mouse' && !panel.contains(document.activeElement)) show(false);
+  };
+  button.onclick = () => show(panel.hidden);
+  group.onclick = e => { if (e.target.closest('a')) show(false); };
+  group.onfocusout = e => { if (!group.contains(e.relatedTarget)) show(false); };
+  group.onkeydown = e => {
+    if (e.key === 'Escape' && !panel.hidden) {
+      show(false);
+      button.focus();
+    }
+  };
+}
+window.addEventListener('pointerdown', e => {
+  if (!$('#home-menu').contains(e.target)) {
+    $('#news-panel').hidden = true;
+    $('#news-toggle').setAttribute('aria-expanded', 'false');
+  }
+});
+function render(){cancelAnimationFrame(anim);current=location.hash.slice(1)||'home';if(current==='people')current='members';if(!pages.includes(current))current='home';renderNav();$('#foot').textContent='Korea Institute of Science and Technology · Jeonbuk';$('#main').innerHTML=({home,research,pi,members,publications,news:newsPage,facilities,contact}[current])();if(current==='publications'){for(const k of ['#q','#kind'])$(k).addEventListener(k==='#q'?'input':'change',showPubs);showPubs()}document.title=labels[current]+' | Nano Lab @ KIST'}
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render()});
 $('#lab-email').href = 'mailto:' + labContact.email;
 $('#lab-email').textContent = labContact.email;
