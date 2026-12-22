@@ -6,6 +6,7 @@ GitHub에서 아래 파일을 열고 연필 아이콘을 누르세요. **Preview
 | --- | --- |
 | 홈 제목과 소개 | [home.js](home.js) |
 | 최신 소식과 뉴스 | [news.js](news.js) |
+| 학회 활동 및 사진 | [activities.js](activities.js) |
 | 연구 설명, 그림, 대표 논문 번호 | [research.js](research.js) |
 | 연구책임자 소개와 이력 | [pi.js](pi.js) |
 | 현재 구성원과 졸업생 | [members.js](members.js) |

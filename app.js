@@ -1,4 +1,4 @@
-const pages=['home','research','pi','members','publications','news',/* 'facilities', */'contact'];
+const pages=['home','research','pi','members','publications','news',/* 'facilities', */'recent-activities','contact'];
 const labels = {
   "home": "Home",
   "research": "Research",
@@ -7,6 +7,7 @@ const labels = {
   "publications": "Publications",
   "news": "News",
   "facilities": "Facilities",
+  "recent-activities": "Recent Activities",
   "contact": "Join Us / Contact"
 };
 let current='home', anim=0;
@@ -116,44 +117,78 @@ function showPubs(){let q=searchKey($('#q').value.trim()),k=$('#kind').value;let
      headings.delete(p.year);
    }
    out+='<div class="pubrow"><div class="pubnum">['+p.id+']</div><p>'+bib(p.citation)+'</p>'+(p.link?'<a target="_blank" rel="noopener" href="'+E(p.link)+'">'+'Link'+'</a>':'<span class="flag">In press</span>')+'</div>'}$('#publist').innerHTML=out||'<p class="empty">'+'No matching publications.'+'</p>'}
-function newsPage(){return pageHead('news','Updates from our laboratory: papers, conference presentations and people.')+'<section class="wrap">'+newsRows(news.length)+'<div class="callout"><h2>'+'Activities & gallery'+'</h2><p>'+'View previous conference and lab activities on the original site.'+'</p><a href="https://www.yangjinlee.com/recent-activities" target="_blank" rel="noopener">'+'Original activities archive'+'</a></div></section>'}
+function newsPage(){
+  return pageHead('news','Updates from our laboratory: papers, conference presentations and people.')+
+    '<section class="wrap">'+newsRows(news.length)+'<div class="callout"><a href="#recent-activities">Recent Activities →</a></div></section>';
+}
+function activityPage(){
+  let year = '';
+  const items = activities.map(item => {
+    const y = item.date.slice(0,4);
+    const heading = y === year ? '' : `<h2>${E(y)}</h2>`;
+    year = y;
+    const month = new Date(item.date+'-01T00:00:00Z').toLocaleString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
+    return `${heading}<article class="meeting">
+      <time datetime="${E(item.date)}">${month}</time>
+      <div><h3>${E(item.title)}</h3><span>${E(item.location)}</span>
+      <p>${E(item.description)}</p>
+      ${item.photo ? `<img loading="lazy" src="images/activities/${encodeURIComponent(item.photo)}" alt="${E(item.alt)}">` : ''}</div>
+    </article>`;
+  }).join('');
+  return pageHead('recent-activities','Invited talks, poster presentations and conference visits by our group.')+
+    '<section class="wrap meetings">'+items+'</section>';
+}
 function facilities(){return pageHead('facilities','Materials synthesis and atomic-scale analysis infrastructure.')+'<section class="wrap"><div class="grid">'+groups.map(g=>'<article class="card card-body"><h3>'+g[0]+'</h3>'+g[1].map(v=>'<p class="list">'+v+'</p>').join('')+'</article>').join('')+'</div><p class="draft">'+'Shared facilities are operated at KIST Jeonbuk. Equipment photos will be migrated separately.'+'</p></section>'}
 function contact(){return pageHead('contact','Explore opportunities to work with us.')+'<section class="wrap"><div class="profile"><div><h2>'+'Join Nano Lab'+'</h2><p>'+labContact.invitation+'</p><a class="btn" href="mailto:'+E(labContact.email)+'">'+'Email Yangjin Lee'+'</a></div><div><h2>'+'Contact'+'</h2><p>'+labContact.institution+'</p><p>'+E(labContact.address)+'</p><p>'+E(labContact.phone.replaceAll(" ","-"))+'<br>'+E(labContact.email)+'</p></div></div></section>'}
 function renderNav() {
   const link = p => `<a href="#${p}" class="${current===p || (p==='home' && current==='news') ? 'active' : ''}"${current===p ? ' aria-current="page"' : ''}>${labels[p]}</a>`;
-  $('#nav').innerHTML = pages.filter(p => p !== 'news').map(p => p !== 'home' ? link(p) :
-    `<div id="home-menu">
-      ${link('home')}
-      <button type="button" id="news-toggle" aria-label="News submenu" aria-expanded="false" aria-controls="news-panel"></button>
-      <div id="news-panel" hidden>${link('news')}</div>
-    </div>`
-  ).join('');
-  const group = $('#home-menu'), button = $('#news-toggle'), panel = $('#news-panel');
-  function show(open) {
-    panel.hidden = !open;
-    button.setAttribute('aria-expanded', String(open));
+  function dropdown(id, title, items) {
+    return `<div class="nav-group" id="${id}-menu">
+      ${id==='home' ? link('home') : ''}
+      <button type="button" class="nav-toggle ${items.includes(current)?'active':''}" aria-label="${title || 'News submenu'}" aria-expanded="false" aria-controls="${id}-panel">${title}</button>
+      <div class="nav-panel" id="${id}-panel" hidden>${items.map(link).join('')}</div>
+    </div>`;
   }
-  group.onpointerenter = e => { if (e.pointerType === 'mouse') show(true); };
-  group.onpointerleave = e => {
-    if (e.pointerType === 'mouse' && !panel.contains(document.activeElement)) show(false);
-  };
-  button.onclick = () => show(panel.hidden);
-  group.onclick = e => { if (e.target.closest('a')) show(false); };
-  group.onfocusout = e => { if (!group.contains(e.relatedTarget)) show(false); };
-  group.onkeydown = e => {
-    if (e.key === 'Escape' && !panel.hidden) {
-      show(false);
-      button.focus();
+  const nav = $('#nav');
+  nav.innerHTML = [dropdown('home','',['news']),link('research'),dropdown('people','People',['pi','members']),
+    link('publications'),link('recent-activities'),link('contact')].join('');
+  for (const group of nav.querySelectorAll('.nav-group')) {
+    const button = group.querySelector('button'), panel = group.querySelector('.nav-panel');
+    let pinned = false;
+    function show(open) {
+      if (open) for (const other of nav.querySelectorAll('.nav-group')) {
+        if (other !== group) other.closeMenu();
+      }
+      if (!open) pinned = false;
+      panel.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
     }
-  };
+    group.closeMenu = () => show(false);
+    group.onpointerenter = e => { if (e.pointerType==='mouse') show(true); };
+    group.onpointerleave = e => {
+      if (e.pointerType==='mouse' && !pinned && !panel.contains(document.activeElement)) show(false);
+    };
+    button.onclick = () => { pinned = !pinned; show(pinned); };
+    group.onclick = e => { if (e.target.closest('a')) show(false); };
+    group.onfocusout = e => { if (e.relatedTarget && !group.contains(e.relatedTarget)) show(false); };
+    group.onkeydown = e => {
+      if (e.key==='Escape') { show(false); button.focus(); }
+      if (e.key==='ArrowDown' || e.key==='ArrowUp') {
+        e.preventDefault();
+        show(true);
+        const links = [...panel.querySelectorAll('a')];
+        const i = links.indexOf(document.activeElement);
+        links[e.key==='ArrowDown' ? (i+1)%links.length : i<=0 ? links.length-1 : i-1].focus();
+      }
+    };
+  }
 }
 window.addEventListener('pointerdown', e => {
-  if (!$('#home-menu').contains(e.target)) {
-    $('#news-panel').hidden = true;
-    $('#news-toggle').setAttribute('aria-expanded', 'false');
+  for (const group of document.querySelectorAll('.nav-group')) {
+    if (!group.contains(e.target)) group.closeMenu();
   }
 });
-function render(){cancelAnimationFrame(anim);current=location.hash.slice(1)||'home';if(current==='people')current='members';if(!pages.includes(current))current='home';renderNav();$('#foot').textContent='Korea Institute of Science and Technology · Jeonbuk';$('#main').innerHTML=({home,research,pi,members,publications,news:newsPage,facilities,contact}[current])();if(current==='publications'){for(const k of ['#q','#kind'])$(k).addEventListener(k==='#q'?'input':'change',showPubs);showPubs()}document.title=labels[current]+' | Nano Lab @ KIST'}
+function render(){cancelAnimationFrame(anim);current=location.hash.slice(1)||'home';if(current==='people')current='members';if(!pages.includes(current))current='home';renderNav();$('#foot').textContent='Korea Institute of Science and Technology · Jeonbuk';$('#main').innerHTML=({home,research,pi,members,publications,news:newsPage,"recent-activities":activityPage,facilities,contact}[current])();if(current==='publications'){for(const k of ['#q','#kind'])$(k).addEventListener(k==='#q'?'input':'change',showPubs);showPubs()}document.title=labels[current]+' | Nano Lab @ KIST'}
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render()});
 $('#lab-email').href = 'mailto:' + labContact.email;
 $('#lab-email').textContent = labContact.email;
