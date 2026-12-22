@@ -150,7 +150,7 @@ function renderNav() {
     </div>`;
   }
   const nav = $('#nav');
-  nav.innerHTML = [dropdown('home','',['news']),link('research'),dropdown('people','People',['pi','members']),
+  nav.innerHTML = [dropdown('home','',['news']),link('research'),link('pi'),link('members'),
     link('publications'),link('recent-activities'),link('contact')].join('');
   for (const group of nav.querySelectorAll('.nav-group')) {
     const button = group.querySelector('button'), panel = group.querySelector('.nav-panel');
