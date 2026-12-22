@@ -10,9 +10,9 @@ const PUBLICATIONS = [
   },
   {
     "id": 63,
-    "citation": "Myeongjin Jang, Doyeop Kim, Kihyun Lee, Jun Woo Choi, Yangjin Lee*, and Kwanpyo Kim*, Moiré-Mediated Spatial Mapping of Structural Disorder in α-Bi(110)/Black Phosphorus Heterostructures, Appl. Microsc. in press (2026). (*Corresponding Author)",
+    "citation": "Myeongjin Jang, Doyeop Kim, Kihyun Lee, Jun Woo Choi, Yangjin Lee*, and Kwanpyo Kim*, Moiré-mediated spatial mapping of structural disorder in α-Bi(110)/black phosphorus heterostructures, Appl. Microsc. 56, 32 (2026). (*Corresponding Author)",
     "year": 2026,
-    "link": null
+    "link": "https://doi.org/10.1186/s42649-026-00154-6"
   },
   {
     "id": 62,
