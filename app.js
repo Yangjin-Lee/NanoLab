@@ -7,7 +7,7 @@ const labels = {
   "publications": "Publications",
   "news": "News",
   "facilities": "Facilities",
-  "recent-activities": "Recent Activities",
+  "recent-activities": "Activities",
   "contact": "Join Us / Contact"
 };
 let current='home', anim=0;
@@ -135,7 +135,7 @@ function activityPage(){
       ${item.photo ? `<img loading="lazy" src="images/activities/${encodeURIComponent(item.photo)}" alt="${E(item.alt)}">` : ''}</div>
     </article>`;
   }).join('');
-  return pageHead('recent-activities','Invited talks, poster presentations and conference visits by our group.')+
+  return pageHead('recent-activities','A year-by-year record of our group’s conference presentations, invited talks and other activities.')+
     '<section class="wrap meetings">'+items+'</section>';
 }
 function facilities(){return pageHead('facilities','Materials synthesis and atomic-scale analysis infrastructure.')+'<section class="wrap"><div class="grid">'+groups.map(g=>'<article class="card card-body"><h3>'+g[0]+'</h3>'+g[1].map(v=>'<p class="list">'+v+'</p>').join('')+'</article>').join('')+'</div><p class="draft">'+'Shared facilities are operated at KIST Jeonbuk. Equipment photos will be migrated separately.'+'</p></section>'}
