@@ -14,8 +14,8 @@ const topics = [
       "alt": "Nanotubes as one-dimensional nanoreactors: confined synthesis, geometrical confinement, structural stabilization, and emergent structures"
     },
     "title": "Low-Dimensional Materials under Nanoscale Confinement",
-    "intro": "We use the narrow interiors of nanotubes as reaction environments to synthesize low-dimensional materials. Confinement allows us to study familiar materials at reduced dimensions and to explore crystal structures that are difficult to obtain in bulk.",
-    "example": "How do atoms rearrange as the available space narrows, and which structures remain stable? We combine controlled synthesis, atomic-scale imaging and theoretical studies to investigate how these changes affect electronic and magnetic properties."
+    "intro": "Nanoscale confinement offers a unique environment for exploring materials beyond their conventional bulk forms. The narrow interiors of nanotubes serve as nanoscale reaction vessels, enabling the synthesis of low-dimensional materials with diverse atomic configurations.",
+    "example": "How does spatial confinement influence structural stability and physical properties? Through controlled synthesis, atomic-scale characterization, and complementary theoretical studies, we investigate the interplay between dimensionality, atomic structure, and electronic and magnetic properties."
   },
   {
     "focus": "Imaging · Spectroscopy · Atomic manipulation",
@@ -29,8 +29,8 @@ const topics = [
       "alt": "Research overview of atomic-resolution imaging, spectroscopy, and in situ transmission electron microscopy"
     },
     "title": "Atomic-Scale Imaging and Structural Dynamics",
-    "intro": "We use aberration-corrected transmission and scanning transmission electron microscopy (TEM and STEM) to resolve individual atoms. By combining imaging with spectroscopy, we investigate how local bonding and structural defects influence material properties.",
-    "example": "We also use the electron beam to manipulate atomic structures. In situ TEM lets us follow structural changes during heating, under an applied voltage and in liquid or gaseous environments."
+    "intro": "Aberration-corrected transmission and scanning transmission electron microscopy (TEM and STEM) provide direct access to the atomic structure of materials. Combined with spectroscopy, these techniques reveal how local bonding and structural defects influence material properties.",
+    "example": "Beyond static imaging, electron beams can also serve as tools for atomic-scale manipulation. In situ TEM enables the observation of structural transformations under thermal, electrical, and various environmental conditions, including liquid and gaseous environments."
   },
   {
     "focus": "Synthesis · Epitaxy · Interfaces",
@@ -44,7 +44,7 @@ const topics = [
       "alt": "Research overview of two-dimensional materials, epitaxial growth, and mixed-dimensional interfaces"
     },
     "title": "Two-Dimensional Materials and Interface Engineering",
-    "intro": "We synthesize and characterize graphene, transition metal dichalcogenides, phosphorene and other layered van der Waals materials. Their atomically thin surfaces also serve as substrates for growing nanowires and thin films.",
-    "example": "We study how the atomic arrangement of a substrate guides crystal growth and orientation. By examining the interfaces in these mixed-dimensional heterostructures, we investigate how materials of different dimensionalities interact."
+    "intro": "Two-dimensional materials, including graphene, transition metal dichalcogenides, and phosphorene, offer a versatile platform for exploring novel physical properties and engineering interfaces. Their atomically thin surfaces also provide well-defined substrates for the growth of nanowires and thin films.",
+    "example": "Our research explores the synthesis and characterization of these materials, with particular emphasis on epitaxial growth, crystallographic orientation, and interfacial interactions in mixed-dimensional heterostructures."
   }
 ];
