@@ -3,13 +3,15 @@ const currentMembers = [
   {
     "initials": "UC",
     "name": "Uje Choi",
-    "role": "Ph.D. Student · Yonsei University",
+    "role": "Ph.D. Student",
+    "institution": "Yonsei University",
     "period": "2026.01–"
   },
   {
     "initials": "GL",
     "name": "Goeun Lee",
-    "role": "Undergraduate Student · Chonnam National University",
+    "role": "Undergraduate Student",
+    "institution": "Chonnam National University",
     "period": "2026.06–"
   }
 ];

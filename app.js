@@ -52,8 +52,8 @@ function pi(){
   (advisor?'<p>'+'Advisor'+' · '+E(advisor)+'</p>':'')+'</div>').join('')+'</div>').join('');
  return pageHead('pi','Principal Investigator')+'<section class="wrap profile"><div><img class="pi-portrait" src="images/members/yangjin-lee.webp" alt="Yangjin Lee" width="540" height="720"><p class="eyebrow">Principal Investigator</p><h2>'+profile.name+'</h2><p class="pi-role">'+E(profile.position)+'<span>'+E(profile.affiliation)+'</span></p><p><a href="mailto:'+E(labContact.email)+'">'+E(labContact.email)+'</a></p><p><a href="tel:'+labContact.phone.replace(/[^+0-9]/g,"")+'">'+E(labContact.phone)+'</a></p></div><div>'+sections+'</div></section>'
 }
-function members(){return pageHead('members','Our team at the Nanomaterials Research Lab.')+'<section class="white"><div class="wrap"><div class="section-title"><h2>'+'Current members'+'</h2></div><div class="grid">'+currentMembers.map(person =>
-    `<article class="card card-body"><div class="avatar">${E(person.initials)}</div><h3>${E(person.name)}</h3><p>${E(person.role)}</p><p>${E(person.period)}</p></article>`
+function members(){return pageHead('members','Our team at the Nanomaterials Research Lab.')+'<section class="white"><div class="wrap"><div class="section-title"><h2>'+'Current members'+'</h2></div><div class="grid student-grid">'+currentMembers.map(person =>
+    `<article class="card card-body"><div class="avatar">${E(person.initials)}</div><h3>${E(person.name)}</h3><p>${E(person.role)}${person.institution ? `<br><span>${E(person.institution)}</span>` : ""}</p><p>${E(person.period)}</p></article>`
   ).join('')+'</div><h3 class="minor">'+'Alumni'+'</h3>'+alumni.map(person =>
     `<div class="list">${E(person.name)} | ${E(person.institution)} | ${E(person.period)}</div>`
   ).join('')+'<div class="callout"><h2>'+'Join our lab'+'</h2><p>'+'Interested in low-dimensional materials? Contact us.'+'</p><a href="#contact">'+'Contact the lab'+'</a></div></div></section>'}
