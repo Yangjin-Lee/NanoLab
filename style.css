@@ -98,3 +98,5 @@
  #people-panel{left:auto;right:0}
  #nav{column-gap:12px}
 }
+
+.pi-portrait { display:block; width:clamp(144px,16vw,192px); max-width:100%; height:auto; border-radius:12px; margin-bottom:20px; }
