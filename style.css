@@ -103,11 +103,6 @@
 
 .timeline.awards > div {padding-bottom:10px}
 .timeline.awards h3 {font-size:16px;line-height:1.45}
-@media(min-width:721px){
- .timeline.awards > div {display:grid;grid-template-columns:16ch minmax(0,1fr);column-gap:14px;align-items:baseline;font-size:13px}
- .timeline.awards .period {white-space:nowrap;font-variant-numeric:tabular-nums}
- .timeline.awards p {grid-column:2}
-}
 @media(max-width:720px){
  .timeline.awards {padding-left:14px}
 }
