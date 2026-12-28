@@ -47,7 +47,7 @@ function research(){
 }
 
 function pi(){
- const sections=cv.map(([section,rows])=>'<h2>'+section+'</h2><div class="timeline">'+rows.map(([date,title,advisor])=>
+ const sections=cv.map(([section,rows])=>'<h2>'+section+'</h2><div class="timeline'+(section==='Awards and fellowships'?' awards':'')+'">'+rows.map(([date,title,advisor])=>
   '<div><span class="period">'+date+(date.endsWith('–')?'present':'')+'</span><h3>'+title+'</h3>'+
   (advisor?'<p>'+'Advisor'+' · '+E(advisor)+'</p>':'')+'</div>').join('')+'</div>').join('');
  return pageHead('pi','Principal Investigator')+'<section class="wrap profile"><div><img class="pi-portrait" src="images/members/yangjin-lee.webp" alt="Yangjin Lee" width="540" height="720"><p class="eyebrow">Principal Investigator</p><h2>'+profile.name+'</h2><p class="pi-role">'+E(profile.position)+'<span>'+E(profile.affiliation)+'</span></p><p><a href="mailto:'+E(labContact.email)+'">'+E(labContact.email)+'</a></p><p><a href="tel:'+labContact.phone.replace(/[^+0-9]/g,"")+'">'+E(labContact.phone)+'</a></p></div><div>'+sections+'</div></section>'
