@@ -1,5 +1,90 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nano Lab @ KIST</title><meta name="description" content="Nanomaterials Research Lab at KIST — low-dimensional materials and atomic-scale microscopy."><link rel="stylesheet" href="style.css?v=39">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nano Lab @ KIST</title><meta name="description" content="Nanomaterials Research Lab at KIST — low-dimensional materials and atomic-scale microscopy."><script>
+/* Apply the stored or system theme before the first paint. */
+(() => {
+  const root = document.documentElement;
+  const key = 'nanolab-color-theme';
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  let preference = null;
+  try { const saved = localStorage.getItem(key); if (saved === 'dark' || saved === 'light') preference = saved; } catch (_) {}
+  const apply = () => {
+    const mode = preference || (media.matches ? 'dark' : 'light');
+    root.dataset.theme = mode;
+    const button = document.getElementById('theme-toggle');
+    if (button) {
+      button.setAttribute('aria-pressed', String(mode === 'dark'));
+      button.title = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+  };
+  apply();
+  document.addEventListener('DOMContentLoaded', () => {
+    const button = document.getElementById('theme-toggle');
+    if (!button) return;
+    apply();
+    button.addEventListener('click', () => {
+      preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(key, preference); } catch (_) {}
+      apply();
+    });
+  }, { once: true });
+  if (media.addEventListener) media.addEventListener('change', apply);
+  else if (media.addListener) media.addListener(apply);
+  window.addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    preference = event.newValue === 'dark' || event.newValue === 'light' ? event.newValue : null;
+    apply();
+  });
+})();
+</script>
+<link rel="stylesheet" href="style.css?v=39">
+<style>
+/* Theme switch: standalone from the navigation so page changes do not recreate it. */
+.theme-toggle{flex:none;display:grid;place-items:center;width:39px;height:39px;border:1px solid var(--line);background:transparent;border-radius:10px;color:var(--teal);cursor:pointer;padding:0}
+.theme-toggle:hover{background:#eff1ff}
+.theme-toggle svg{width:19px;height:19px;grid-area:1/1}
+.theme-toggle .sun-icon{display:none}
+@media(max-width:1160px){.theme-toggle{order:2}}
+html[data-theme=dark]{color-scheme:dark;background:#1c1c1e;color:#f0f0f3;--ink:#f0f0f3;--teal:#b0b6ff;--mint:#b7a8ff;--muted:#b5b8c4;--line:#393940}
+html[data-theme=dark] header{background:#242426}
+html[data-theme=dark] .brand .accent{color:#a5abff}
+html[data-theme=dark] nav a,html[data-theme=dark] #people-menu button{color:#c5c7d1}
+html[data-theme=dark] nav a.active,html[data-theme=dark] #people-menu button.active{color:var(--teal)}
+html[data-theme=dark] .nav-panel{background:#2c2c2e;box-shadow:0 8px 24px #0005}
+html[data-theme=dark] .nav-panel a:is(:hover,:focus-visible,.active){background:#393944;color:var(--teal)}
+html[data-theme=dark] .theme-toggle:hover{background:#383841}
+html[data-theme=dark] .theme-toggle .moon-icon{display:none}
+html[data-theme=dark] .theme-toggle .sun-icon{display:block}
+html[data-theme=dark] .intro{background:linear-gradient(110deg,#25252a 20%,#282a36 73%,#302c40)}
+html[data-theme=dark] .intro::after{background:radial-gradient(#a8a1ff33 1.3px,transparent 1.6px) 0 0/20px 20px}
+html[data-theme=dark] .intro .affiliation{color:#b3b9ff}
+html[data-theme=dark] .affiliation span{color:#b6b7c4;border-color:#515363}
+html[data-theme=dark] .intro em{color:#b8aaff}
+html[data-theme=dark] .intro .summary,html[data-theme=dark] .newsrow p{color:#c8c9d1}
+html[data-theme=dark] .pagehead{background:#282932;color:var(--ink)}
+html[data-theme=dark] .pagehead p,html[data-theme=dark] .pagehead .eyebrow{color:#b8bded}
+html[data-theme=dark] .white{background:#1c1c1e}
+html[data-theme=dark] .card{background:#272729}
+html[data-theme=dark] .avatar{background:#37384b;color:#c4c8ff}
+html[data-theme=dark] .timeline{border-color:var(--line)}
+html[data-theme=dark] .list,html[data-theme=dark] .topic p,html[data-theme=dark] .selected small{color:#c8c9d1}
+html[data-theme=dark] .topic span,html[data-theme=dark] .focus-line,html[data-theme=dark] .selected a{color:#b5b9ff}
+html[data-theme=dark] .selected h3{color:#e6e6ee}
+html[data-theme=dark] .topic-visual img{border-color:#50505a;background:#fff}
+html[data-theme=dark] .callout{background:#30303c}
+html[data-theme=dark] .filters input,html[data-theme=dark] .filters select{background:#2b2b30;border-color:#565764;color:var(--ink)}
+html[data-theme=dark] .filters input::placeholder{color:#aeb0bd}
+html[data-theme=dark] .scholar,html[data-theme=dark] #years button,html[data-theme=dark] .pubrow a{background:#30313f;border-color:#50516a;color:#c3c6ff}
+html[data-theme=dark] .scholar:is(:hover,:focus-visible),html[data-theme=dark] #years button:is(:hover,:focus-visible),html[data-theme=dark] .pubrow a:is(:hover,:focus-visible){background:#454768;color:#fff}
+html[data-theme=dark] .pubyear,html[data-theme=dark] .pubrow strong{color:#b6baff}
+html[data-theme=dark] .pubrow p{color:#d5d6df}
+html[data-theme=dark] .pubnum,html[data-theme=dark] .draft{color:#b2b4c1}
+html[data-theme=dark] .pubrow .flag{color:#ebce91}
+html[data-theme=dark] .newpill{background:#36374a;color:#c5c9ff}
+html[data-theme=dark] .btn{background:#b3a4f1;color:#17182a}
+html[data-theme=dark] .btn.outline{background:transparent;color:inherit;border-color:#7a7a91}
+html[data-theme=dark] footer{background:#242426;border-top:1px solid var(--line);color:#c2c3cf}
+html[data-theme=dark] button:focus-visible,html[data-theme=dark] a:focus-visible{outline-color:#b3b8ff}
+</style>
 <script src="data/home.js?v=20" defer></script>
 <script src="data/news.js?v=24" defer></script>
 <script src="data/research.js?v=34" defer></script>
@@ -11,5 +96,5 @@
 <script src="data/activities.js?v=29" defer></script>
 <script src="app.js?v=39" defer></script>
 </head>
-<body><header><div class="navwrap"><a href="#home" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="39" height="39" style="flex:none;display:block" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="22" fill="#24366e"/><path d="M50 13 81 31 81 67 50 85 19 67 19 31Z" fill="none" stroke="#e1e5ff" stroke-width="4"/><g fill="#a4aaff"><circle cx="50" cy="13" r="5"/><circle cx="81" cy="31" r="5"/><circle cx="81" cy="67" r="5"/><circle cx="50" cy="85" r="5"/><circle cx="19" cy="67" r="5"/><circle cx="19" cy="31" r="5"/></g><path d="M35 64V36l25 28V36m0 28h13" stroke="#fff" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>NANO<span class="accent">LAB</span></strong></span></a><nav id="nav" aria-label="Main navigation"></nav></div></header>
+<body><header><div class="navwrap"><a href="#home" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="39" height="39" style="flex:none;display:block" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="22" fill="#24366e"/><path d="M50 13 81 31 81 67 50 85 19 67 19 31Z" fill="none" stroke="#e1e5ff" stroke-width="4"/><g fill="#a4aaff"><circle cx="50" cy="13" r="5"/><circle cx="81" cy="31" r="5"/><circle cx="81" cy="67" r="5"/><circle cx="50" cy="85" r="5"/><circle cx="19" cy="67" r="5"/><circle cx="19" cy="31" r="5"/></g><path d="M35 64V36l25 28V36m0 28h13" stroke="#fff" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>NANO<span class="accent">LAB</span></strong></span></a><nav id="nav" aria-label="Main navigation"></nav><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch color mode"><svg class="moon-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.9 15.3A9 9 0 0 1 8.7 3.1 9 9 0 1 0 20.9 15.3Z"/></svg><svg class="sun-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header>
 <main id="main"></main><footer><div><strong>Nano Lab @ KIST</strong><span id="foot"></span></div><div><a id="lab-email"></a><span id="updated"></span></div></footer></body></html>
